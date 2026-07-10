@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Premium Dark Theme Color Tokens */
+  --bg-main: #0b0f19;
+  --bg-card: #121824;
+  --bg-card-hover: #1a2233;
+  --bg-nav: #0f1320;
+  --border-color: #1e293b;
+  
+  --primary: #00d2c4; /* Neon Teal */
+  --primary-rgb: 0, 210, 196;
+  --secondary: #3b82f6; /* Modern Blue */
+  --accent: #f59e0b; /* Amber */
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-highlight: #38bdf8;
+  
+  --wicket: #ef4444; /* Soft red */
+  --boundary-four: #10b981; /* Green */
+  --boundary-six: #8b5cf6; /* Purple */
+}
+
+/* Base resets & Fonts */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Premium Card Layouts */
+.card-premium {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.2s ease, 
+              box-shadow 0.2s ease;
+  overflow: hidden;
+}
+.card-premium:hover {
+  border-color: rgba(var(--primary-rgb), 0.4);
+  box-shadow: 0 8px 30px rgba(0, 210, 196, 0.08);
+}
+
+/* Live indicator */
+.badge-live {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(0.85);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.85);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Commentary outcome bubbles */
+.ball-outcome {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  background-color: var(--border-color);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ball-outcome.four {
+  background-color: var(--boundary-four);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+.ball-outcome.six {
+  background-color: var(--boundary-six);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
+}
+
+.ball-outcome.wicket {
+  background-color: var(--wicket);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Nav styles */
+.navbar-custom {
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border-color);
+}
+.navbar-brand-custom {
+  color: var(--primary) !important;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Custom tabs styling */
+.nav-tabs-custom {
+  border-bottom: 1px solid var(--border-color);
+  gap: 1.5rem;
+}
+.nav-tabs-custom .nav-link {
+  color: var(--text-muted);
+  border: none;
+  background: none;
+  font-weight: 600;
+  padding: 0.75rem 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-tabs-custom .nav-link:hover {
+  color: var(--text-main);
+}
+.nav-tabs-custom .nav-link.active {
+  color: var(--primary);
+  background: none;
+}
+.nav-tabs-custom .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.nav-tabs-custom .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Table overrides for dark style */
+.table-custom {
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+.table-custom th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-top: none;
+}
+.table-custom td {
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+.table-custom tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Over tracker display */
+.over-tracker {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+.over-tracker-ball {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+}
+.over-tracker-ball.w { background: var(--wicket); color: white; }
+.over-tracker-ball.b4 { background: var(--boundary-four); color: white; }
+.over-tracker-ball.b6 { background: var(--boundary-six); color: white; }

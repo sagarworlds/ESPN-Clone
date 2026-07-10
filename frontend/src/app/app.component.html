@@ -1,0 +1,71 @@
+<!-- Header Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-custom d-flex align-items-center gap-2" routerLink="/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-trophy-fill" viewBox="0 0 16 16">
+        <path d="M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5c0 .538-.012 1.05-.034 1.536a3 3 0 1 1-1.133 5.89c-.073.352-.154.697-.247 1.037A3.5 3.5 0 0 1 10.5 12h-5a3.5 3.5 0 0 1-1.585-3.037 3.2 3.2 0 0 1-.247-1.037 3 3 0 1 1-1.133-5.89A15 15 0 0 1 2.5.5C2 2 2 5 2 5a3 3 0 1 1-1.22 5.82 3.5 3.5 0 0 0 3.328 2.822L5 15h-.5a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1H11l.9-.178A3.5 3.5 0 0 0 15 11a3 3 0 1 1-1.22-5.82c0 0 0-3-1.03-4.5H3a.5.5 0 0 1-.5-.5z"/>
+      </svg>
+      <span>CRICINFO</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-md-4 gap-2">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Live Scores</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-secondary-hover" routerLink="/players" routerLinkActive="active">Players</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-secondary-hover" href="javascript:void(0)">Series</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-secondary-hover" href="javascript:void(0)">Teams</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-secondary-hover" href="javascript:void(0)">Rankings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-secondary-hover" href="javascript:void(0)">News</a>
+        </li>
+      </ul>
+      
+      <!-- Global Search & User Session -->
+      <div class="d-flex align-items-center gap-3">
+        <div class="search-box d-none d-md-flex align-items-center">
+          <input type="text" class="form-control form-control-sm bg-dark border-secondary text-light rounded-pill px-3" placeholder="Search matches, players...">
+        </div>
+        
+        <!-- Authenticated Session -->
+        <ng-container *ngIf="authService.currentUser$ | async as user; else guestNav">
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-light small fw-bold">Hi, {{ user.username }}</span>
+            <span class="badge bg-secondary text-uppercase" style="font-size: 0.65rem; border: 1px solid rgba(255,255,255,0.1)">{{ user.role }}</span>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold ms-2" (click)="logout()">Sign Out</button>
+          </div>
+        </ng-container>
+
+        <!-- Guest Session -->
+        <ng-template #guestNav>
+          <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" routerLink="/login">Sign In</button>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Routing Viewport -->
+<main class="min-vh-100" style="background-color: var(--bg-main);">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="footer mt-auto py-4 bg-dark-widget border-top border-secondary">
+  <div class="container text-center">
+    <span class="text-muted small">© 2026 Cricinfo Portal. Built with ASP.NET Core & Angular for real-time live match statistics. All rights reserved.</span>
+  </div>
+</footer>
