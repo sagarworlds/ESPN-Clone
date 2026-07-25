@@ -1,6 +1,13 @@
 # ESPN Cricinfo Clone - Cricket Portal
 
-A premium, full-stack, real-time cricket portal application built using **ASP.NET Core Web API 10** on the backend and **Angular 19** on the frontend. The portal replicates key features of ESPN Cricinfo, including live match summaries, real-time commentary, comprehensive player stats, a news publishing module, and web-scraped/simulated match centers.
+[![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
+[![.NET](https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Angular](https://img.shields.io/badge/Angular%2019-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server/)
+[![SignalR](https://img.shields.io/badge/SignalR-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://learn.microsoft.com/en-us/aspnet/core/signalr/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap%205.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)](https://rxjs.dev/)
 
 ---
 
@@ -17,7 +24,7 @@ A premium, full-stack, real-time cricket portal application built using **ASP.NE
 
 3. **Background Services & Data Scraping**
    - **Cricinfo RSS Scraper**: Background scheduler that automatically parses ESPN Cricinfo's live RSS feeds (`livescores.xml`) using `HtmlAgilityPack` to update active matches.
-   - **Live Match Simulator**: An intelligent hosted service that simulates active cricket matches ball-by-ball with realistic events (runs, extras, wickets, boundaries) and live commentary when RSS feeds are offline.
+   - **Live Match Simulator**: An intelligent hosted service that simulates active cricket matches ball-by-ball with realistic events (runs, extras, wickets, boundaries) and live commentary when R[...]
    - **Scraping Control Center**: An administrative control panel to manage, trigger, and view logs of background scrape jobs.
 
 4. **JWT Authentication & User Roles**
